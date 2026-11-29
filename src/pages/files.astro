@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import logo from '../assets/tools/boot/helix-logo.png';
+import { helixPacks } from '../data/files';
+
+const guide = 'https://docs.helixtech.app/boot/packs/';
+const releases = 'https://github.com/Commanderx-code/helix-boot/releases/latest';
+const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const formatSize = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const gibibyte = 1024 ** 3;
+const packs = helixPacks.map((pack) => ({
+  ...pack,
+  displayDate: formatDate.format(new Date(`${pack.date}T00:00:00Z`)),
+  size: pack.bytes >= gibibyte
+    ? `${formatSize.format(pack.bytes / gibibyte)} GiB`
+    : `${formatSize.format(pack.bytes / (1024 ** 2))} MiB`,
+  url: new URL(`/files/downloads/${pack.filename}`, Astro.site).href,
+}));
+---
+<Base
+  title="Files | Helix Tech"
+  description="Download HelixPack, the offline archive for setting up or updating a Helix Boot rescue USB."
+  tool="boot"
+  image="/og/boot.png"
+>
+  <header class="wrap files-head">
+    <h1>Files</h1>
+  </header>
+
+  <section class="wrap files" aria-labelledby="pack-title">
+    <div class="pack-intro">
+      <Image src={logo} alt="" width={64} height={64} />
+      <div>
+        <h2 id="pack-title">HelixPack</h2>
+        <p>Set up or update a <a href="/tools/boot/">Helix Boot</a> rescue USB offline. The ZIP bundles boot images and recovery tools with the installer.</p>
+      </div>
+    </div>
+    {packs.length ? (
+      <ul class="packs" aria-label="Available packs">
+        {packs.map((pack) => (
+          <li>
+            <div>
+              <h3>{pack.title} {pack.version}</h3>
+              <p class="metadata"><time datetime={pack.date}>{pack.displayDate}</time> · {pack.size}</p>
+              <p class="file-name"><code>{pack.filename}</code></p>
+              {pack.instructions && <p class="instructions">{pack.instructions}</p>}
+            </div>
+            <div class="actions">
+              <a class="button primary" href={pack.url} download aria-label={`Download ZIP for ${pack.title} ${pack.version}, ${pack.displayDate}`}>
+                <Icon name="download" size={18} /> Download ZIP
+              </a>
+              <a class="button" href={`${pack.url}.sha256`} download aria-label={`SHA-256 checksum for ${pack.title} ${pack.version}, ${pack.displayDate}`}>
+                SHA-256
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="availability">A public HelixPack download is pending.</p>
+    )}
+    <div class="resources">
+      <a href={guide}>How to use a pack <Icon name="external" size={14} /></a>
+      <a href={releases}>Helix Boot releases <Icon name="external" size={14} /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .files-head {
+    padding-block: clamp(3rem, 7vw, 6rem) 2.25rem;
+  }
+  .files-head h1 {
+    margin: 0;
+  }
+  .files {
+    margin-bottom: clamp(3.5rem, 8vw, 7rem);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--deep);
+  }
+  .pack-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+  }
+  .pack-intro img {
+    width: clamp(2.75rem, 7vw, 4rem);
+    height: auto;
+    flex: none;
+  }
+  .pack-intro h2 {
+    margin-bottom: 0.2em;
+  }
+  .pack-intro p {
+    margin: 0;
+  }
+  .packs {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+  .packs li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 1.25rem 0;
+    border-block-start: 1px solid var(--line);
+  }
+  .packs h3,
+  .metadata,
+  .file-name {
+    margin: 0;
+  }
+  .metadata,
+  .file-name {
+    color: var(--muted);
+  }
+  .file-name {
+    overflow-wrap: anywhere;
+  }
+  .instructions {
+    margin: 0.5rem 0 0;
+  }
+  .actions,
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .availability {
+    margin: 1.5rem 0 1.25rem;
+    color: var(--muted);
+  }
+  .resources {
+    padding-top: 1rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .resources a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+  }
+</style>

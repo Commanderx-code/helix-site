@@ -119,6 +119,7 @@ const years = year > 2026 ? `2026–${year}` : '2026';
           </details>
           <a href="/posts/" aria-current={path.startsWith('/posts/') ? 'true' : undefined}>Posts</a>
           <a href="/news/" aria-current={path.startsWith('/news/') ? 'page' : undefined}>What’s new</a>
+          <a href="/files/" aria-current={path === '/files/' || path === '/files' ? 'page' : undefined}>Files</a>
           <a href="https://docs.helixtech.app/">Docs</a>
           <a href="/contact/" aria-current={path.startsWith('/contact/') ? 'true' : undefined}>Contact</a>
         </nav>
@@ -162,6 +163,7 @@ const years = year > 2026 ? `2026–${year}` : '2026';
             <a href="/#faq">FAQ</a>
             <a href="/posts/">Posts</a>
             <a href="/news/">What’s new</a>
+            <a href="/files/">Files</a>
             <a href="/feed.xml">RSS feed</a>
           </nav>
           <nav aria-label="Support" data-reveal>

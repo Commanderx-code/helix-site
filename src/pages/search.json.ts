@@ -24,6 +24,7 @@ const pages = [
     text: 'OPNsense WireGuard Docker ZimaBoard Home Assistant Zigbee Uptime Kuma Checkmk monitoring',
   },
   { title: 'What’s new', url: '/news/', summary: 'The latest release of each tool.', text: 'releases changelog RSS feed' },
+  { title: 'Files', url: '/files/', summary: 'HelixPack downloads for Helix Boot.', text: 'helix pack helixboot rescue USB offline archive ZIP checksum' },
   { title: 'Contact', url: '/contact/', summary: 'Write to Helix Tech about the tools, the site or anything else.', text: 'email help support' },
   { title: 'Privacy', url: '/privacy/', summary: 'What the sites keep about their visitors, which is next to nothing.', text: 'cookies analytics tracking' },
   { title: 'Docs', url: 'https://docs.helixtech.app/', summary: 'Guides and reference for the tools.', text: 'documentation manual install' },
