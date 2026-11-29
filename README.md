@@ -81,6 +81,37 @@ server's `script-src` before the change is pushed:
 openssl dgst -sha256 -binary src/scripts/theme-boot.js | base64
 ```
 
+## HelixPack downloads
+
+`/files/` lists public HelixPack releases from `src/data/files.ts`. On the VPS,
+the [Caddyfile in `homelab`](https://github.com/Commanderx-code/homelab/blob/main/scripts/helix-vps/Caddyfile)
+serves `/files/downloads/` from `/srv/helix/downloads`, which persists across
+site deploys. Apply that Caddyfile change before listing the first pack.
+
+1. Select the pack to publish and review redistribution rights for the bundled
+   tools. The Full Pack entry uses `Helix.zip`, which wraps all 19 parts of the
+   0.7.2 pack. Future public builds from `./helix pack --public` use the
+   `helix-boot-<version>-<date>-public.zip` filename.
+2. From the archive’s directory, generate or verify the matching checksum and
+   get the exact size.
+
+   ```sh
+   pack=Helix.zip
+   sha256sum "$pack" > "$pack.sha256"
+   stat -c %s "$pack"
+   ```
+
+3. Check available disk space on the VPS. Stage the ZIP and checksum with
+   temporary names in `/srv/helix/downloads`, then rename them to their final
+   names after the transfer completes. Give Caddy read access. Keep each
+   published filename tied to its original contents so downloads can resume.
+4. Check both URLs and confirm the archive supports range requests with
+   `curl -sSf -D - -o /dev/null -r 0-0 "https://helixtech.app/files/downloads/$pack"`.
+   Expect `206 Partial Content`, a one-byte response body and the full file
+   size in `Content-Range`. Check that the catalog entry in `src/data/files.ts`
+   matches the uploaded filename, version, pack date (`YYYY-MM-DD`) and byte
+   count before publishing the site.
+
 ## Standby pages
 
 Two pages stand in for the site and are built with it, linked from nowhere

@@ -120,7 +120,7 @@ export const tools: Tool[] = [
     features: [
       'Always current: every tool resolves to its latest upstream release each time you refresh.',
       'Verified: downloads are checked against the publisher’s checksum or GitHub’s digest, and anything without one is refused unless you trust it explicitly.',
-      'Free tools by default, with slots for paid tools you bring yourself. Nothing is redistributed.',
+      'Free tools by default, with slots for paid tools you bring yourself.',
       'Refresh updates the stick in place and keeps files you added; check reads it back for damaged files.',
       'Seven boot-menu themes, icon styles and your own background and splash, previewed before they are written.',
       'Offline packs: the whole stick in one zip that builds a new stick with no internet.',

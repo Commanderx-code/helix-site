@@ -88,6 +88,7 @@ const jsonLd = {
               )
             )}
             {release && tool.install.length > 0 && <a class="button" href="#install">Install</a>}
+            {tool.slug === 'boot' && <a class="button" href="/files/">HelixPack <Icon name="download" /></a>}
             <a class="button" href={repoUrl}>
               Source on GitHub <Icon name="external" />
             </a>

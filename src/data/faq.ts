@@ -24,7 +24,7 @@ export const faq: Question[] = [
   {
     question: 'Does Helix Boot include paid software?',
     answer:
-      'No. It downloads free tools from their publishers and checks each one, and has slots for paid tools you bring yourself. Nothing is redistributed.',
+      'No. It downloads free tools from their publishers and checks each one, and has slots for paid tools you bring yourself.',
   },
   {
     question: 'Could Helix Boot erase the wrong drive?',
