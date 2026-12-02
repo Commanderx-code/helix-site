@@ -60,11 +60,11 @@ const packs = helixPacks.map((pack) => ({
         ))}
       </ul>
     ) : (
-      <p class="availability">A public HelixPack download is pending.</p>
+      <p class="availability">For a new stick, download the installer from the <a href="/tools/boot/">Helix Boot page</a>.</p>
     )}
     <section class="pack-update" aria-labelledby="pack-update-title">
       <h3 id="pack-update-title">Update an existing pack</h3>
-      <p>Update HelixPack 0.7.2 to 0.8.0. The updater downloads changed files and writes a new ZIP alongside your original.</p>
+      <p>Update an existing <code>Helix.zip</code> (0.7.2) to 0.8.0. The updater downloads changed files and writes a new ZIP alongside your original.</p>
       <a class="button" href={updater} download><Icon name="download" size={18} /> Download updater</a>
       <pre><code>python3 update-pack.py apply Helix.zip</code></pre>
       <p class="metadata">Use Python 3.11 or later. On Windows, replace <code>python3</code> with <code>py -3</code>.</p>
