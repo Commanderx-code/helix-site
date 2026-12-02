@@ -7,6 +7,7 @@ import { helixPacks } from '../data/files';
 
 const guide = 'https://docs.helixtech.app/boot/packs/';
 const releases = 'https://github.com/Commanderx-code/helix-boot/releases/latest';
+const updater = '/files/downloads/pack-updates/update-pack.py';
 const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const formatSize = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 const gibibyte = 1024 ** 3;
@@ -59,8 +60,16 @@ const packs = helixPacks.map((pack) => ({
         ))}
       </ul>
     ) : (
-      <p class="availability">A public HelixPack download is pending.</p>
+      <p class="availability">For a new stick, download the installer from the <a href="/tools/boot/">Helix Boot page</a>.</p>
     )}
+    <section class="pack-update" aria-labelledby="pack-update-title">
+      <h3 id="pack-update-title">Update an existing pack</h3>
+      <p>Update an existing <code>Helix.zip</code> (0.7.2) to 0.8.0. The updater downloads changed files and writes a new ZIP alongside your original.</p>
+      <a class="button" href={updater} download><Icon name="download" size={18} /> Download updater</a>
+      <pre><code>python3 update-pack.py apply Helix.zip</code></pre>
+      <p class="metadata">Use Python 3.11 or later. On Windows, replace <code>python3</code> with <code>py -3</code>.</p>
+      <p class="metadata">Use Helix Boot’s online tool updates to get Sysinternals, DiskGenius, Microsoft Safety Scanner, and Dr.Web LiveDisk.</p>
+    </section>
     <div class="resources">
       <a href={guide}>How to use a pack <Icon name="external" size={14} /></a>
       <a href={releases}>Helix Boot releases <Icon name="external" size={14} /></a>
@@ -126,6 +135,20 @@ const packs = helixPacks.map((pack) => ({
   }
   .instructions {
     margin: 0.5rem 0 0;
+  }
+  .pack-update {
+    padding: 1.25rem 0;
+    border-block-start: 1px solid var(--line);
+  }
+  .pack-update h3 {
+    margin-block: 0 0.35rem;
+  }
+  .pack-update p {
+    margin-block: 0 0.75rem;
+  }
+  .pack-update pre {
+    margin-block: 0.75rem;
+    overflow-x: auto;
   }
   .actions,
   .resources {
