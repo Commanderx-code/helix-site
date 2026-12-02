@@ -18,3 +18,6 @@ export const helixPacks: readonly HelixPack[] = [
     instructions: 'Includes Ventoy and the Windows and Linux installers. Use the online installer to get tools supplied directly by their publishers.',
   },
 ];
+
+// Set once the friends pack is uploaded; the Files page shows its card only then.
+export const friendsPack: { version: string; date: string; bytes: number } | null = null;

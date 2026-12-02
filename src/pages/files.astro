@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import logo from '../assets/tools/boot/helix-logo.png';
-import { helixPacks } from '../data/files';
+import { friendsPack, helixPacks } from '../data/files';
 
 const guide = 'https://docs.helixtech.app/boot/packs/';
 const releases = 'https://github.com/Commanderx-code/helix-boot/releases/latest';
@@ -12,14 +12,20 @@ const installers = '/files/downloads/installers/0.8.0-2026-12-02';
 const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const formatSize = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 const gibibyte = 1024 ** 3;
+const formatBytes = (bytes: number) => bytes >= gibibyte
+  ? `${formatSize.format(bytes / gibibyte)} GiB`
+  : `${formatSize.format(bytes / (1024 ** 2))} MiB`;
 const packs = helixPacks.map((pack) => ({
   ...pack,
   displayDate: formatDate.format(new Date(`${pack.date}T00:00:00Z`)),
-  size: pack.bytes >= gibibyte
-    ? `${formatSize.format(pack.bytes / gibibyte)} GiB`
-    : `${formatSize.format(pack.bytes / (1024 ** 2))} MiB`,
+  size: formatBytes(pack.bytes),
   url: new URL(`/files/downloads/${pack.filename}`, Astro.site).href,
 }));
+const friends = friendsPack && {
+  ...friendsPack,
+  displayDate: formatDate.format(new Date(`${friendsPack.date}T00:00:00Z`)),
+  size: formatBytes(friendsPack.bytes),
+};
 ---
 <Base
   title="Files | Helix Tech"
@@ -65,6 +71,16 @@ const packs = helixPacks.map((pack) => ({
     )}
     {packs.length > 0 && (
       <p class="offline-help metadata">Extract the <code>installer</code> folder beside the ZIP. Run <code>installer\HelixBoot.exe</code> on Windows or <code>bash installer/install.sh</code> on Linux.</p>
+    )}
+    {friends && (
+      <section class="pack-update friends-pack" aria-labelledby="friends-title">
+        <h3 id="friends-title">Friends pack</h3>
+        <p>My full tool set for friends. It needs the sign-in I gave you.</p>
+        <p class="metadata">Version {friends.version} · <time datetime={friends.date}>{friends.displayDate}</time> · {friends.size}</p>
+        <a class="button primary" href="/files/private/friends-pack.zip" download><Icon name="download" size={18} /> Download friends pack</a>
+        <p class="metadata">On Windows, choose <strong>Get latest pack</strong>, then choose <strong>Yes</strong> for the friends pack. On Linux, run:</p>
+        <pre><code>bash HelixBoot-Install.sh friends-pack</code></pre>
+      </section>
     )}
     <section class="pack-update" aria-labelledby="install-title">
       <h3 id="install-title">Let the installer download the pack</h3>
