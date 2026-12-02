@@ -36,7 +36,7 @@ const packs = helixPacks.map((pack) => ({
       <Image src={logo} alt="" width={64} height={64} />
       <div>
         <h2 id="pack-title">HelixPack</h2>
-        <p>Set up or update a <a href="/tools/boot/">Helix Boot</a> rescue USB offline. The ZIP bundles boot images and recovery tools with the installer.</p>
+        <p>Download the full ZIP for offline use, or let the installer download it when you set up a <a href="/tools/boot/">Helix Boot</a> rescue USB.</p>
       </div>
     </div>
     {packs.length ? (
@@ -50,8 +50,8 @@ const packs = helixPacks.map((pack) => ({
               {pack.instructions && <p class="instructions">{pack.instructions}</p>}
             </div>
             <div class="actions">
-              <a class="button primary" href={pack.url} download aria-label={`Download ZIP for ${pack.title} ${pack.version}, ${pack.displayDate}`}>
-                <Icon name="download" size={18} /> Download ZIP
+              <a class="button primary" href={pack.url} download aria-label={`Download full ZIP for ${pack.title} ${pack.version}, ${pack.displayDate}`}>
+                <Icon name="download" size={18} /> Download full ZIP
               </a>
               <a class="button" href={`${pack.url}.sha256`} download aria-label={`SHA-256 checksum for ${pack.title} ${pack.version}, ${pack.displayDate}`}>
                 SHA-256
@@ -63,13 +63,20 @@ const packs = helixPacks.map((pack) => ({
     ) : (
       <p class="availability">For a new stick, download the installer from the <a href="/tools/boot/">Helix Boot page</a>.</p>
     )}
+    {packs.length > 0 && (
+      <p class="offline-help metadata">Extract the <code>installer</code> folder beside the ZIP. Run <code>installer\HelixBoot.exe</code> on Windows or <code>bash installer/install.sh</code> on Linux.</p>
+    )}
     <section class="pack-update" aria-labelledby="install-title">
-      <h3 id="install-title">Install Helix Boot</h3>
-      <div class="actions">
+      <h3 id="install-title">Let the installer download the pack</h3>
+      <div class="installer-option">
         <a class="button" href={`${installers}/HelixBoot.exe`} download><Icon name="download" size={18} /> Windows installer</a>
-        <a class="button" href={`${installers}/HelixBoot-Install.sh`} download><Icon name="download" size={18} /> Linux installer</a>
+        <p>Choose <strong>Get latest pack</strong>, then choose <strong>No</strong> when asked about an existing ZIP. Once it’s ready, click <strong>Install Helix Boot</strong>.</p>
       </div>
-      <p class="installer-help metadata">On Linux, run <code>bash HelixBoot-Install.sh</code>. Both installers can get the latest public pack.</p>
+      <div class="installer-option">
+        <a class="button" href={`${installers}/HelixBoot-Install.sh`} download><Icon name="download" size={18} /> Linux installer</a>
+        <pre><code>bash HelixBoot-Install.sh install --online-pack</code></pre>
+        <p class="metadata">Linux requires Python 3.11.4 or later, curl, sudo, and parted.</p>
+      </div>
     </section>
     <section class="pack-update" aria-labelledby="pack-update-title">
       <h3 id="pack-update-title">Update an existing pack</h3>
@@ -155,8 +162,14 @@ const packs = helixPacks.map((pack) => ({
   .pack-update p {
     margin-block: 0 0.75rem;
   }
-  .pack-update .installer-help {
-    margin-block: 0.75rem 0;
+  .offline-help {
+    margin-block: 0 1.25rem;
+  }
+  .installer-option {
+    margin-block-start: 0.75rem;
+  }
+  .installer-option p {
+    margin-block: 0.5rem 0;
   }
   .pack-update pre {
     margin-block: 0.75rem;
