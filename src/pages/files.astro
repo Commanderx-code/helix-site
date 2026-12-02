@@ -8,6 +8,7 @@ import { helixPacks } from '../data/files';
 const guide = 'https://docs.helixtech.app/boot/packs/';
 const releases = 'https://github.com/Commanderx-code/helix-boot/releases/latest';
 const updater = '/files/downloads/pack-updates/update-pack.py';
+const installers = '/files/downloads/installers/0.8.0-2026-12-02';
 const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const formatSize = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 const gibibyte = 1024 ** 3;
@@ -62,13 +63,21 @@ const packs = helixPacks.map((pack) => ({
     ) : (
       <p class="availability">For a new stick, download the installer from the <a href="/tools/boot/">Helix Boot page</a>.</p>
     )}
+    <section class="pack-update" aria-labelledby="install-title">
+      <h3 id="install-title">Install Helix Boot</h3>
+      <div class="actions">
+        <a class="button" href={`${installers}/HelixBoot.exe`} download><Icon name="download" size={18} /> Windows installer</a>
+        <a class="button" href={`${installers}/HelixBoot-Install.sh`} download><Icon name="download" size={18} /> Linux installer</a>
+      </div>
+      <p class="installer-help metadata">On Linux, run <code>bash HelixBoot-Install.sh</code>. Both installers can get the latest public pack.</p>
+    </section>
     <section class="pack-update" aria-labelledby="pack-update-title">
       <h3 id="pack-update-title">Update an existing pack</h3>
-      <p>Update an existing <code>Helix.zip</code> (0.7.2) to 0.8.0. The updater downloads changed files and writes a new ZIP alongside your original.</p>
+      <p>Use the installer’s pack updater, or run the standalone script beside your existing ZIP. It downloads changed files and writes a new ZIP alongside your original.</p>
       <a class="button" href={updater} download><Icon name="download" size={18} /> Download updater</a>
       <pre><code>python3 update-pack.py apply Helix.zip</code></pre>
       <p class="metadata">Use Python 3.11 or later. On Windows, replace <code>python3</code> with <code>py -3</code>.</p>
-      <p class="metadata">Use Helix Boot’s online tool updates to get Sysinternals, DiskGenius, Microsoft Safety Scanner, and Dr.Web LiveDisk.</p>
+      <p class="metadata">Get publisher-only tools through Helix Boot’s online tool updates.</p>
     </section>
     <div class="resources">
       <a href={guide}>How to use a pack <Icon name="external" size={14} /></a>
@@ -145,6 +154,9 @@ const packs = helixPacks.map((pack) => ({
   }
   .pack-update p {
     margin-block: 0 0.75rem;
+  }
+  .pack-update .installer-help {
+    margin-block: 0.75rem 0;
   }
   .pack-update pre {
     margin-block: 0.75rem;
