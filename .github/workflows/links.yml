@@ -58,6 +58,7 @@ jobs:
             --exclude '^https://api\.web3forms\.com/' \
             --exclude '^https://(x|twitter)\.com/' \
             --exclude '^https://helixtech\.app/404/$' \
+            --exclude '^https://helixtech\.app/files/private/' \
             --format markdown \
             --output lychee.md \
             'dist/**/*.html' \
