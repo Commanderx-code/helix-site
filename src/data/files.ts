@@ -19,9 +19,5 @@ export const helixPacks: readonly HelixPack[] = [
   },
 ];
 
-// Set once the friends pack is uploaded; the Files page shows its card only then.
-export const friendsPack: { version: string; date: string; bytes: number } | null = {
-  version: '0.8.1',
-  date: '2026-12-02',
-  bytes: 31_419_358_445,
-};
+// Null: no friends pack is published, and the Files page shows no card for one.
+export const friendsPack: { version: string; date: string; bytes: number } | null = null;
