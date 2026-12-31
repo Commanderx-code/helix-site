@@ -84,9 +84,8 @@ openssl dgst -sha256 -binary src/scripts/theme-boot.js | base64
 ## HelixPack downloads
 
 `/files/` lists public HelixPack releases from `src/data/files.ts`. On the VPS,
-the [Caddyfile in `homelab`](https://github.com/Commanderx-code/homelab/blob/main/scripts/helix-vps/Caddyfile)
-serves `/files/downloads/` from `/srv/helix/downloads`, which persists across
-site deploys. Apply that Caddyfile change before listing the first pack.
+Caddy serves `/files/downloads/` from `/srv/helix/downloads`, which persists across
+site deploys. Apply the server's Caddyfile change before listing the first pack.
 
 1. Select the pack to publish and review redistribution rights for the bundled
    tools. The Full Pack entry uses `Helix.zip`, which wraps all 19 parts of the
