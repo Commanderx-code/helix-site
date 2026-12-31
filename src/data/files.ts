@@ -11,10 +11,10 @@ export interface HelixPack {
 export const helixPacks: readonly HelixPack[] = [
   {
     title: 'Public Offline Pack',
-    filename: 'helix-boot-0.8.1-2026-12-31-public.zip',
-    version: '0.8.1',
+    filename: 'helix-boot-0.8.2-2026-12-31-public.zip',
+    version: '0.8.2',
     date: '2026-12-31',
-    bytes: 7_546_032_011,
+    bytes: 7_546_018_125,
     instructions: 'Includes Ventoy and the Windows and Linux installers. Use the online installer to get tools supplied directly by their publishers.',
   },
 ];
