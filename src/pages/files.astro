@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Command from '../components/Command.astro';
 import Icon from '../components/Icon.astro';
 import logo from '../assets/tools/boot/helix-logo.png';
 import { friendsPack, helixPacks } from '../data/files';
@@ -35,180 +36,272 @@ const friends = friendsPack && {
 >
   <header class="wrap files-head">
     <h1>Files</h1>
+    <p>Everything to set up a <a href="/tools/boot/">Helix Boot</a> rescue USB. Start with the installer. It downloads the tools for you.</p>
   </header>
 
-  <section class="wrap files" aria-labelledby="pack-title">
-    <div class="pack-intro">
-      <Image src={logo} alt="" width={64} height={64} />
+  <div class="wrap files">
+    <section class="installer" aria-labelledby="installer-title">
+      <Image src={logo} alt="" width={72} height={72} />
       <div>
-        <h2 id="pack-title">HelixPack</h2>
-        <p>Download the full ZIP for offline use, or let the installer download it when you set up a <a href="/tools/boot/">Helix Boot</a> rescue USB.</p>
+        <h2 id="installer-title">Helix Boot installer</h2>
+        <p>Sets up a new USB stick or updates one.</p>
       </div>
-    </div>
-    {packs.length ? (
-      <ul class="packs" aria-label="Available packs">
-        {packs.map((pack) => (
-          <li>
-            <div>
-              <h3>{pack.title} {pack.version}</h3>
-              <p class="metadata"><time datetime={pack.date}>{pack.displayDate}</time> · {pack.size}</p>
-              <p class="file-name"><code>{pack.filename}</code></p>
-              {pack.instructions && <p class="instructions">{pack.instructions}</p>}
-            </div>
-            <div class="actions">
-              <a class="button primary" href={pack.url} download aria-label={`Download full ZIP for ${pack.title} ${pack.version}, ${pack.displayDate}`}>
-                <Icon name="download" size={18} /> Download full ZIP
-              </a>
-              <a class="button" href={`${pack.url}.sha256`} download aria-label={`SHA-256 checksum for ${pack.title} ${pack.version}, ${pack.displayDate}`}>
-                SHA-256
-              </a>
-            </div>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p class="availability">For a new stick, download the installer from the <a href="/tools/boot/">Helix Boot page</a>.</p>
-    )}
-    {packs.length > 0 && (
-      <p class="offline-help metadata">Extract the <code>installer</code> folder beside the ZIP. Run <code>installer\HelixBoot.exe</code> on Windows or <code>bash installer/install.sh</code> on Linux.</p>
-    )}
-    {friends && (
-      <section class="pack-update friends-pack" aria-labelledby="friends-title">
-        <h3 id="friends-title">Friends pack</h3>
-        <p>My full tool set for friends. It needs the sign-in I gave you.</p>
-        <p class="metadata">Version {friends.version} · <time datetime={friends.date}>{friends.displayDate}</time> · {friends.size}</p>
-        <a class="button primary" href="/files/private/friends-pack.zip" download><Icon name="download" size={18} /> Download friends pack</a>
-        <p class="metadata">On Windows, choose <strong>Get latest pack</strong>, then choose <strong>Yes</strong> for the friends pack. On Linux, run:</p>
-        <pre><code>bash HelixBoot-Install.sh friends-pack</code></pre>
-      </section>
-    )}
-    <section class="pack-update" aria-labelledby="install-title">
-      <h3 id="install-title">Let the installer download the pack</h3>
-      <div class="installer-option">
-        <a class="button" href={`${installers}/HelixBoot.exe`} download><Icon name="download" size={18} /> Windows installer</a>
-        <p>Choose <strong>Get latest pack</strong>, then choose <strong>No</strong> when asked about an existing ZIP. Once it’s ready, click <strong>Install Helix Boot</strong>.</p>
-      </div>
-      <div class="installer-option">
-        <a class="button" href={`${installers}/HelixBoot-Install.sh`} download><Icon name="download" size={18} /> Linux installer</a>
-        <pre><code>bash HelixBoot-Install.sh install --online-pack</code></pre>
-        <p class="metadata">Linux requires Python 3.11.4 or later, curl, sudo, and parted.</p>
+      <div class="actions">
+        <a class="button primary" href={`${installers}/HelixBoot.exe`} download aria-label="Download the Windows installer">
+          <Icon name="download" size={18} /> Windows
+        </a>
+        <a class="button primary" href={`${installers}/HelixBoot-Install.sh`} download aria-label="Download the Linux installer">
+          <Icon name="download" size={18} /> Linux
+        </a>
       </div>
     </section>
-    <section class="pack-update" aria-labelledby="pack-update-title">
-      <h3 id="pack-update-title">Update an existing pack</h3>
-      <p>Use the installer’s pack updater, or run the standalone script beside your existing ZIP. It downloads changed files and writes a new ZIP alongside your original.</p>
-      <a class="button" href={updater} download><Icon name="download" size={18} /> Download updater</a>
-      <pre><code>python3 update-pack.py apply Helix.zip</code></pre>
-      <p class="metadata">Use Python 3.11 or later. On Windows, replace <code>python3</code> with <code>py -3</code>.</p>
-      <p class="metadata">Get publisher-only tools through Helix Boot’s online tool updates.</p>
+
+    <ul class="rows" aria-label="Other downloads">
+      {packs.map((pack) => (
+        <li>
+          <div>
+            <h3>{pack.title}</h3>
+            <p>Tools and installers in one ZIP, for setup without internet.</p>
+            <p class="facts">
+              <span>Version {pack.version}</span>
+              <time datetime={pack.date}>{pack.displayDate}</time>
+              <a href={`${pack.url}.sha256`} download aria-label={`SHA-256 checksum for ${pack.title} ${pack.version}`}>SHA-256</a>
+            </p>
+          </div>
+          <a class="button" href={pack.url} download aria-label={`Download ${pack.title} ${pack.version}, ${pack.size}`}>
+            <Icon name="download" size={18} /> {pack.size}
+          </a>
+        </li>
+      ))}
+      {friends && (
+        <li>
+          <div>
+            <h3>Friends pack</h3>
+            <p>My full tool set for friends. It needs the sign-in I gave you.</p>
+            <p class="facts">
+              <span>Version {friends.version}</span>
+              <time datetime={friends.date}>{friends.displayDate}</time>
+            </p>
+          </div>
+          <a class="button" href="/files/private/friends-pack.zip" download aria-label={`Download friends pack, ${friends.size}`}>
+            <Icon name="download" size={18} /> {friends.size}
+          </a>
+        </li>
+      )}
+      <li>
+        <div>
+          <h3>Pack updater</h3>
+          <p>Brings a ZIP you already have up to date, downloading only what changed.</p>
+        </div>
+        <a class="button" href={updater} download aria-label="Download the pack updater script">
+          <Icon name="download" size={18} /> Script
+        </a>
+      </li>
+    </ul>
+
+    <section class="help" aria-labelledby="help-title">
+      <h2 id="help-title">How to use them</h2>
+      <details>
+        <summary>Set up a stick on Windows <Icon name="chevron-down" size={18} /></summary>
+        <ol>
+          <li>Run <code>HelixBoot.exe</code> and choose <strong>Get latest pack</strong>.</li>
+          <li>Choose <strong>Yes</strong> for the public pack, then <strong>No</strong> when asked about an existing ZIP.</li>
+          <li>When the pack is ready, click <strong>Install Helix Boot</strong>. This erases the stick.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Set up a stick on Linux <Icon name="chevron-down" size={18} /></summary>
+        <p>This downloads the pack and sets up the stick, which erases it.</p>
+        <Command code="bash HelixBoot-Install.sh install --online-pack" label="Linux install command" />
+        <p>Needs Python 3.11.4 or later, curl, sudo, and parted.</p>
+      </details>
+      {packs.length > 0 && (
+        <details>
+          <summary>Use the offline pack <Icon name="chevron-down" size={18} /></summary>
+          <ol>
+            <li>Extract the <code>installer</code> folder beside the ZIP.</li>
+            <li>Run <code>installer\HelixBoot.exe</code> on Windows or <code>bash installer/install.sh</code> on Linux.</li>
+          </ol>
+          <p>The ZIP includes Ventoy and both installers. Some tools come only from their publishers. Get those with Helix Boot’s online tool updates.</p>
+        </details>
+      )}
+      {friends && (
+        <details>
+          <summary>Get the friends pack on Linux <Icon name="chevron-down" size={18} /></summary>
+          <Command code="bash HelixBoot-Install.sh friends-pack" label="Friends pack command" />
+        </details>
+      )}
+      <details>
+        <summary>Update a pack <Icon name="chevron-down" size={18} /></summary>
+        <p>Put the script beside the ZIP and run it. It writes a new ZIP and keeps the original. The installer can do this too.</p>
+        <Command code="python3 update-pack.py apply Helix.zip" label="Pack update command" />
+        <p>Needs Python 3.11 or later. On Windows, use <code>py -3</code> instead of <code>python3</code>.</p>
+      </details>
+      <p class="more">
+        <a href={guide}>Full pack guide</a>
+        <a href={releases}>Release notes</a>
+      </p>
     </section>
-    <div class="resources">
-      <a href={guide}>How to use a pack <Icon name="external" size={14} /></a>
-      <a href={releases}>Helix Boot releases <Icon name="external" size={14} /></a>
-    </div>
-  </section>
+  </div>
 </Base>
 
 <style>
   .files-head {
-    padding-block: clamp(3rem, 7vw, 6rem) 2.25rem;
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(1.75rem, 4vw, 2.75rem);
   }
   .files-head h1 {
+    margin-bottom: 1rem;
+  }
+  .files-head p {
     margin: 0;
+    font-size: var(--step-1);
+    max-width: 44ch;
   }
   .files {
     margin-bottom: clamp(3.5rem, 8vw, 7rem);
-    padding: clamp(1.25rem, 4vw, 2rem);
-    border: 1px solid var(--line-strong);
+  }
+
+  /* The one thing most people came for, and the only filled panel */
+  .installer {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem clamp(1rem, 3vw, 1.75rem);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
     border-radius: var(--radius);
     background: var(--deep);
+    border: 1px solid var(--line);
   }
-  .pack-intro {
-    display: flex;
-    align-items: flex-start;
-    gap: clamp(0.75rem, 3vw, 1.5rem);
-  }
-  .pack-intro img {
-    width: clamp(2.75rem, 7vw, 4rem);
-    height: auto;
-    flex: none;
-  }
-  .pack-intro h2 {
+  .installer h2 {
     margin-bottom: 0.2em;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   }
-  .pack-intro p {
+  .installer p {
     margin: 0;
   }
-  .packs {
-    list-style: none;
-    padding: 0;
-    margin: 1.5rem 0 0;
-  }
-  .packs li {
+  .actions {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .rows {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0 clamp(0rem, 4vw, 2.25rem);
+  }
+  .rows > li {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding: 1.25rem 0;
+    gap: 1rem 2rem;
+    padding-block: 1.75rem;
+  }
+  .rows > li + li {
     border-block-start: 1px solid var(--line);
   }
-  .packs h3,
-  .metadata,
-  .file-name {
+  .rows h3 {
+    margin-bottom: 0.2em;
+  }
+  .rows p {
     margin: 0;
   }
-  .metadata,
-  .file-name {
-    color: var(--muted);
-  }
-  .file-name {
-    overflow-wrap: anywhere;
-  }
-  .instructions {
-    margin: 0.5rem 0 0;
-  }
-  .pack-update {
-    padding: 1.25rem 0;
-    border-block-start: 1px solid var(--line);
-  }
-  .pack-update h3 {
-    margin-block: 0 0.35rem;
-  }
-  .pack-update p {
-    margin-block: 0 0.75rem;
-  }
-  .offline-help {
-    margin-block: 0 1.25rem;
-  }
-  .installer-option {
-    margin-block-start: 0.75rem;
-  }
-  .installer-option p {
-    margin-block: 0.5rem 0;
-  }
-  .pack-update pre {
-    margin-block: 0.75rem;
-    overflow-x: auto;
-  }
-  .actions,
-  .resources {
+  .rows .facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-  }
-  .availability {
-    margin: 1.5rem 0 1.25rem;
+    align-items: center;
+    gap: 0.1rem 1.25rem;
+    margin-block-start: 0.35rem;
+    font-size: var(--step--1);
     color: var(--muted);
   }
-  .resources {
-    padding-top: 1rem;
-    border-block-start: 1px solid var(--line);
+  /* Tall enough to tap */
+  .facts a {
+    padding-block: 0.15rem;
   }
-  .resources a {
+  .rows .button {
+    flex: none;
+    justify-content: center;
+    min-width: 8.5rem;
+  }
+
+  .help {
+    margin-block-start: clamp(2.5rem, 6vw, 4rem);
+    padding-inline: clamp(0rem, 4vw, 2.25rem);
+  }
+  .help h2 {
+    margin-bottom: 0.75rem;
+    font-size: var(--step-2);
+  }
+  .help details {
+    border-block-end: 1px solid var(--line);
+  }
+  .help summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    color: var(--chrome);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  .help summary::-webkit-details-marker {
+    display: none;
+  }
+  .help summary > :global(svg) {
+    flex: none;
+    color: var(--muted);
+    transition: rotate 0.25s ease;
+  }
+  .help details[open] summary > :global(svg) {
+    rotate: 180deg;
+  }
+  .help ol {
+    margin: 0 0 1.25rem;
+    padding-inline-start: 1.4em;
+    max-width: var(--measure);
+  }
+  .help li + li {
+    margin-block-start: 0.35rem;
+  }
+  .help details > p {
+    margin-block: 0 1.25rem;
+  }
+  .help details > :global(.command) {
+    margin-block: 0 1rem;
+    max-width: 44rem;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    margin: 1rem 0 0;
+  }
+  .more a {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
     min-height: 2.75rem;
+  }
+
+  @media (max-width: 46rem) {
+    .installer {
+      grid-template-columns: auto 1fr;
+    }
+    .installer img {
+      width: 3.25rem;
+    }
+    .actions {
+      grid-column: 1 / -1;
+    }
+    .actions .button {
+      flex: 1;
+      justify-content: center;
+    }
+    .rows > li {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 </style>
