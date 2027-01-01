@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Helix Tech releases and posts</title><description>New releases of Helix Toolbox, Helix Boot, webOS Launcher and Touchdown, and guides to using them.</description><link>https://helixtech.app/</link><language>en-us</language><item><title>Helix Boot v0.9.2: Helix Boot v0.9.2</title><link>https://github.com/Commanderx-code/helix-boot/releases/tag/v0.9.2</link><guid isPermaLink="true">https://github.com/Commanderx-code/helix-boot/releases/tag/v0.9.2</guid><description>Added The docs cover Secure Boot: the one-time key step on each PC, and which tools start with it on. Changed My private pack updates from an older one: only the files that changed are downloaded, and the rest is copied from the pack already here. Going from 0.8.2 to 0.9.1 takes 3.7 GB instead of 3…</description><pubDate>Fri, 01 Jan 2027 02:50:29 GMT</pubDate><content:encoded>&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The docs cover Secure Boot: the one-time key step on each PC, and which tools start with it on.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;My private pack&lt;/strong&gt; updates from an older one: only the files that changed are downloaded, and the rest is copied from the pack already here. Going from 0.8.2 to 0.9.1 takes 3.7 GB instead of 36. Nothing extra is needed on the server.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The Linux window on distributions other than Debian and Ubuntu&lt;/strong&gt;, such as Arch and Garuda: the check for a newer Helix Boot and &lt;em&gt;Get latest pack&lt;/em&gt; failed with &quot;couldn&apos;t ask GitHub&quot; or &lt;code&gt;CERTIFICATE_VERIFY_FAILED&lt;/code&gt;. They now use the certificates the program carries, as the other downloads already did. A program with this fault can&apos;t update itself: download the new one once from the releases page.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lazarus PE and Secure Boot.&lt;/strong&gt; A PE built from Windows 11 26H2 stopped with &lt;code&gt;0xc000000f&lt;/code&gt; on a PC with Secure Boot on, because PhoenixPE leaves Microsoft&apos;s code integrity policies off the ISO. &lt;code&gt;pe/fix-bootmgr.sh&lt;/code&gt; already copied them for older builds; the guide now has it run after every build.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/blob/v0.9.2/docs/code-signing.md&quot;&gt;Code signing policy&lt;/a&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Checking a download:&lt;/strong&gt; &lt;code&gt;sha256sum -c SHA256SUMS&lt;/code&gt;, or &lt;code&gt;gh attestation verify HelixBoot.exe --repo Commanderx-code/helix-boot&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Show the Theme colors icons in the look guide by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/27&quot;&gt;Commanderx-code/helix-boot#27&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Current pictures in the README and docs by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/28&quot;&gt;Commanderx-code/helix-boot#28&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Linux app: fix the update check and pack downloads outside Debian and Ubuntu by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/29&quot;&gt;Commanderx-code/helix-boot#29&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Private pack: download only what changed by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/30&quot;&gt;Commanderx-code/helix-boot#30&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Lazarus PE with Secure Boot on, and Secure Boot docs by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/31&quot;&gt;Commanderx-code/helix-boot#31&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/compare/v0.9.1...v0.9.2&quot;&gt;Commanderx-code/helix-boot@v0.9.1...v0.9.2&lt;/a&gt;&lt;/p&gt;
+</content:encoded><category>Helix Boot</category></item><item><title>Helix Boot v0.9.1: Helix Boot v0.9.1</title><link>https://github.com/Commanderx-code/helix-boot/releases/tag/v0.9.1</link><guid isPermaLink="true">https://github.com/Commanderx-code/helix-boot/releases/tag/v0.9.1</guid><description>Added Theme colors, an icon style: the same icons, redrawn in the colors of the theme they are on, your own from byo/icons/ and the row of keys included. Pick it under Icons in the Look window, or with ./theme.sh --icons theme. The full-color icons stay the default. Code signing policy Checking a d…</description><pubDate>Thu, 31 Dec 2026 22:00:40 GMT</pubDate><content:encoded>&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Theme colors&lt;/strong&gt;, an icon style: the same icons, redrawn in the colors of the theme they are on, your own from &lt;code&gt;byo/icons/&lt;/code&gt; and the row of keys included. Pick it under &lt;em&gt;Icons&lt;/em&gt; in the Look window, or with &lt;code&gt;./theme.sh --icons theme&lt;/code&gt;. The full-color icons stay the default.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/blob/v0.9.1/docs/code-signing.md&quot;&gt;Code signing policy&lt;/a&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Checking a download:&lt;/strong&gt; &lt;code&gt;sha256sum -c SHA256SUMS&lt;/code&gt;, or &lt;code&gt;gh attestation verify HelixBoot.exe --repo Commanderx-code/helix-boot&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Add an icon style in the theme&apos;s own colors by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/26&quot;&gt;Commanderx-code/helix-boot#26&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/compare/v0.9.0...v0.9.1&quot;&gt;Commanderx-code/helix-boot@v0.9.0...v0.9.1&lt;/a&gt;&lt;/p&gt;
+</content:encoded><category>Helix Boot</category></item><item><title>Helix Boot v0.9.0: Helix Boot v0.9.0</title><link>https://github.com/Commanderx-code/helix-boot/releases/tag/v0.9.0</link><guid isPermaLink="true">https://github.com/Commanderx-code/helix-boot/releases/tag/v0.9.0</guid><description>Added Legacy PCs, a category for machines too old for the rest of the stick: antiX, GParted Live, Memtest86+, SystemRescue and Tiny Core Linux in their 32-bit builds, and FreeDOS for BIOS updates. Fixed Memtest86+ on BIOS PCs: picked from the menu, it ended in &quot;No bootable device&quot;. It now always st…</description><pubDate>Thu, 31 Dec 2026 20:49:45 GMT</pubDate><content:encoded>&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Legacy PCs&lt;/strong&gt;, a category for machines too old for the rest of the stick: antiX, GParted Live, Memtest86+, SystemRescue and Tiny Core Linux in their 32-bit builds, and FreeDOS for BIOS updates.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Memtest86+ on BIOS PCs:&lt;/strong&gt; picked from the menu, it ended in &quot;No bootable device&quot;. It now always starts from memory, as the F1 key already did.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/blob/v0.9.0/docs/code-signing.md&quot;&gt;Code signing policy&lt;/a&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Checking a download:&lt;/strong&gt; &lt;code&gt;sha256sum -c SHA256SUMS&lt;/code&gt;, or &lt;code&gt;gh attestation verify HelixBoot.exe --repo Commanderx-code/helix-boot&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Add a Legacy PCs category, and start Memtest86+ from memory by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/25&quot;&gt;Commanderx-code/helix-boot#25&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/compare/v0.8.3...v0.9.0&quot;&gt;Commanderx-code/helix-boot@v0.8.3...v0.9.0&lt;/a&gt;&lt;/p&gt;
+</content:encoded><category>Helix Boot</category></item><item><title>Helix Boot v0.8.3: Helix Boot v0.8.3</title><link>https://github.com/Commanderx-code/helix-boot/releases/tag/v0.8.3</link><guid isPermaLink="true">https://github.com/Commanderx-code/helix-boot/releases/tag/v0.8.3</guid><description>Added My private pack in Get latest pack: the whole stick as one file, behind a sign-in of its own. It resumes, is checked against the server&apos;s checksum, and isn&apos;t downloaded again when the pack already here is the current one. Command line: --my-pack, or HelixBoot.sh my-pack. A link to the code si…</description><pubDate>Thu, 31 Dec 2026 20:00:08 GMT</pubDate><content:encoded>&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;My private pack in Get latest pack:&lt;/strong&gt; the whole stick as one file, behind a sign-in of its own. It resumes, is checked against the server&apos;s checksum, and isn&apos;t downloaded again when the pack already here is the current one. Command line: &lt;code&gt;--my-pack&lt;/code&gt;, or &lt;code&gt;HelixBoot.sh my-pack&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;A link to the code signing policy on every release page.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Get latest pack&lt;/strong&gt; and the Linux menu no longer offer the friends pack, as none is published now. &lt;code&gt;--friends-pack&lt;/code&gt; still works.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lazarus PE builds from Windows 11 26H2&lt;/strong&gt; (build 26300) with PhoenixPE 2026.10.25. The preset uses StartAllBack&apos;s &lt;em&gt;Kinda 10&lt;/em&gt; theme, which keeps the Start menu working there.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Linux window on Debian and Ubuntu:&lt;/strong&gt; Install and the Ventoy upgrade always stopped with &quot;the password wasn&apos;t given&quot;. Those systems don&apos;t let programs run from &lt;code&gt;/run&lt;/code&gt;, where root&apos;s checked copy of Ventoy was unpacked. It now goes where programs may run, and a failure of Ventoy&apos;s script is no longer reported as a missing password.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Repair stick on Linux&lt;/strong&gt; works on a stick too damaged to mount. It mounted the stick first, so the sticks that needed it most couldn&apos;t be repaired.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/blob/v0.8.3/docs/code-signing.md&quot;&gt;Code signing policy&lt;/a&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Checking a download:&lt;/strong&gt; &lt;code&gt;sha256sum -c SHA256SUMS&lt;/code&gt;, or &lt;code&gt;gh attestation verify HelixBoot.exe --repo Commanderx-code/helix-boot&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Build Lazarus PE from Windows 11 26H2 by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/22&quot;&gt;Commanderx-code/helix-boot#22&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix Install and Repair in the Linux window by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/23&quot;&gt;Commanderx-code/helix-boot#23&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add my private pack to Get latest pack by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/24&quot;&gt;Commanderx-code/helix-boot#24&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/compare/v0.8.2...v0.8.3&quot;&gt;Commanderx-code/helix-boot@v0.8.2...v0.8.3&lt;/a&gt;&lt;/p&gt;
+</content:encoded><category>Helix Boot</category></item><item><title>Helix Toolbox v1.26.15: Helix Toolbox v1.26.15</title><link>https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.15</link><guid isPermaLink="true">https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.15</guid><description>Helix Toolbox v1.26.15, built from commit aa157a85691a65122a2e0e12907c580177029b14. Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer). Install the package for your distribution, or run the program directly: # x86_64 sudo pacman -U helix-toolbox-1.26.15-1-x86_64.pkg.tar.z…</description><pubDate>Thu, 31 Dec 2026 08:43:30 GMT</pubDate><content:encoded>&lt;p&gt;Helix Toolbox v1.26.15, built from commit aa157a85691a65122a2e0e12907c580177029b14.&lt;/p&gt;
+&lt;p&gt;Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer).&lt;/p&gt;
+&lt;p&gt;Install the package for your distribution, or run the program directly:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# x86_64
+sudo pacman -U helix-toolbox-1.26.15-1-x86_64.pkg.tar.zst   # Arch and derivatives
+sudo apt install ./helix-toolbox_1.26.15-1_amd64.deb        # Debian, Ubuntu
+sudo dnf install ./helix-toolbox-1.26.15-1.x86_64.rpm       # Fedora
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.15-1.x86_64.rpm   # openSUSE
+
+# aarch64 (ARM64)
+sudo pacman -U helix-toolbox-1.26.15-1-aarch64.pkg.tar.zst  # Arch Linux ARM
+sudo apt install ./helix-toolbox_1.26.15-1_arm64.deb        # Debian, Ubuntu, Raspberry Pi OS
+sudo dnf install ./helix-toolbox-1.26.15-1.aarch64.rpm      # Fedora, Fedora Asahi Remix
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.15-1.aarch64.rpm   # openSUSE
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The window (docs/GUI.md), which needs the helix-toolbox package above:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo pacman -U helix-toolbox-gui-1.26.15-1-x86_64.pkg.tar.zst   # Arch and derivatives (aarch64 for ARM64)
+sudo apt install ./helix-toolbox-gui_1.26.15_amd64.deb      # Debian, Ubuntu (arm64 for ARM64)
+sudo dnf install ./helix-toolbox-gui-1.26.15-1.x86_64.rpm   # Fedora, openSUSE (aarch64 for ARM64)
+chmod +x helix-toolbox-gui_1.26.15_amd64.AppImage &amp;amp;&amp;amp; ./helix-toolbox-gui_1.26.15_amd64.AppImage   # any distribution
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Arch and its derivatives can take both packages from the repository at &lt;a href=&quot;https://commanderx-code.github.io/Helix-toolbox&quot;&gt;https://commanderx-code.github.io/Helix-toolbox&lt;/a&gt; instead, which pacman then updates with the rest of the system (docs/INSTALL.md).&lt;/p&gt;
+&lt;p&gt;Check a download with &lt;code&gt;sha256sum --check --ignore-missing SHA256SUMS&lt;/code&gt;, and where it was built with &lt;code&gt;gh attestation verify &amp;lt;file&amp;gt; --repo Commanderx-code/Helix-toolbox&lt;/code&gt;. See docs/INSTALL.md.&lt;/p&gt;
+&lt;p&gt;The files named helixforge-* are the same files under the name before 1.7, for copies of HelixForge to update from.&lt;/p&gt;
+&lt;p&gt;The *-sbom.cdx.json files are CycloneDX software bills of materials: every crate in the program and the window, and the window&apos;s frontend packages.&lt;/p&gt;
+</content:encoded><category>Helix Toolbox</category></item><item><title>Helix Boot v0.8.2: Helix Boot v0.8.2</title><link>https://github.com/Commanderx-code/helix-boot/releases/tag/v0.8.2</link><guid isPermaLink="true">https://github.com/Commanderx-code/helix-boot/releases/tag/v0.8.2</guid><description>Added SystemRescue is back, under Live Operating Systems: a Linux system for Btrfs, LUKS and LVM repairs, next to the two Windows PE desktops. Changed The Linux window knows Ventoy 1.1.19&apos;s checksum. Fixed --forget-sign-in in the Linux installers: it refuses to run as root or with --dry-run, and wi…</description><pubDate>Thu, 31 Dec 2026 06:59:20 GMT</pubDate><content:encoded>&lt;h3&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;SystemRescue&lt;/strong&gt; is back, under Live Operating Systems: a Linux system for Btrfs, LUKS and LVM repairs, next to the two Windows PE desktops.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The Linux window knows Ventoy 1.1.19&apos;s checksum.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Fixed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--forget-sign-in&lt;/code&gt; in the Linux installers: it refuses to run as root or with &lt;code&gt;--dry-run&lt;/code&gt;, and with &lt;code&gt;--online-pack&lt;/code&gt; it goes on to get the public pack.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Checking a download:&lt;/strong&gt; &lt;code&gt;sha256sum -c SHA256SUMS&lt;/code&gt;, or &lt;code&gt;gh attestation verify HelixBoot.exe --repo Commanderx-code/helix-boot&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix --forget-sign-in edge cases in the Linux installers by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/14&quot;&gt;Commanderx-code/helix-boot#14&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump ruff from 0.17.5 to 0.17.6 in /tests in the build-tools group across 1 directory by @dependabot[bot] in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/11&quot;&gt;Commanderx-code/helix-boot#11&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump the build-tools group across 2 directories with 3 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/18&quot;&gt;Commanderx-code/helix-boot#18&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump softprops/action-gh-release from 3.0.4 to 3.0.5 in the actions group by @dependabot[bot] in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/15&quot;&gt;Commanderx-code/helix-boot#15&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump softprops/action-gh-release from 3.0.5 to 3.0.6 in the actions group by @dependabot[bot] in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/19&quot;&gt;Commanderx-code/helix-boot#19&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump ruff from 0.17.6 to 0.17.8 in /tests in the build-tools group across 1 directory by @dependabot[bot] in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/20&quot;&gt;Commanderx-code/helix-boot#20&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bring back SystemRescue, list Ventoy 1.1.19&apos;s checksum by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/pull/21&quot;&gt;Commanderx-code/helix-boot#21&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/Commanderx-code/helix-boot/compare/v0.8.1...v0.8.2&quot;&gt;Commanderx-code/helix-boot@v0.8.1...v0.8.2&lt;/a&gt;&lt;/p&gt;
+</content:encoded><category>Helix Boot</category></item><item><title>Helix Toolbox v1.26.14: Helix Toolbox v1.26.14</title><link>https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.14</link><guid isPermaLink="true">https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.14</guid><description>Helix Toolbox v1.26.14, built from commit f773a2a341b3a39e0384a5437bd7c08f8b37203f. Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer). Install the package for your distribution, or run the program directly: # x86_64 sudo pacman -U helix-toolbox-1.26.14-1-x86_64.pkg.tar.z…</description><pubDate>Wed, 23 Dec 2026 08:31:46 GMT</pubDate><content:encoded>&lt;p&gt;Helix Toolbox v1.26.14, built from commit f773a2a341b3a39e0384a5437bd7c08f8b37203f.&lt;/p&gt;
+&lt;p&gt;Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer).&lt;/p&gt;
+&lt;p&gt;Install the package for your distribution, or run the program directly:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# x86_64
+sudo pacman -U helix-toolbox-1.26.14-1-x86_64.pkg.tar.zst   # Arch and derivatives
+sudo apt install ./helix-toolbox_1.26.14-1_amd64.deb        # Debian, Ubuntu
+sudo dnf install ./helix-toolbox-1.26.14-1.x86_64.rpm       # Fedora
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.14-1.x86_64.rpm   # openSUSE
+
+# aarch64 (ARM64)
+sudo pacman -U helix-toolbox-1.26.14-1-aarch64.pkg.tar.zst  # Arch Linux ARM
+sudo apt install ./helix-toolbox_1.26.14-1_arm64.deb        # Debian, Ubuntu, Raspberry Pi OS
+sudo dnf install ./helix-toolbox-1.26.14-1.aarch64.rpm      # Fedora, Fedora Asahi Remix
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.14-1.aarch64.rpm   # openSUSE
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The window (docs/GUI.md), which needs the helix-toolbox package above:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo pacman -U helix-toolbox-gui-1.26.14-1-x86_64.pkg.tar.zst   # Arch and derivatives (aarch64 for ARM64)
+sudo apt install ./helix-toolbox-gui_1.26.14_amd64.deb      # Debian, Ubuntu (arm64 for ARM64)
+sudo dnf install ./helix-toolbox-gui-1.26.14-1.x86_64.rpm   # Fedora, openSUSE (aarch64 for ARM64)
+chmod +x helix-toolbox-gui_1.26.14_amd64.AppImage &amp;amp;&amp;amp; ./helix-toolbox-gui_1.26.14_amd64.AppImage   # any distribution
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Arch and its derivatives can take both packages from the repository at &lt;a href=&quot;https://commanderx-code.github.io/Helix-toolbox&quot;&gt;https://commanderx-code.github.io/Helix-toolbox&lt;/a&gt; instead, which pacman then updates with the rest of the system (docs/INSTALL.md).&lt;/p&gt;
+&lt;p&gt;Check a download with &lt;code&gt;sha256sum --check --ignore-missing SHA256SUMS&lt;/code&gt;, and where it was built with &lt;code&gt;gh attestation verify &amp;lt;file&amp;gt; --repo Commanderx-code/Helix-toolbox&lt;/code&gt;. See docs/INSTALL.md.&lt;/p&gt;
+&lt;p&gt;The files named helixforge-* are the same files under the name before 1.7, for copies of HelixForge to update from.&lt;/p&gt;
+&lt;p&gt;The *-sbom.cdx.json files are CycloneDX software bills of materials: every crate in the program and the window, and the window&apos;s frontend packages.&lt;/p&gt;
+</content:encoded><category>Helix Toolbox</category></item><item><title>Helix Toolbox v1.26.13: Helix Toolbox v1.26.13</title><link>https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.13</link><guid isPermaLink="true">https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.13</guid><description>Helix Toolbox v1.26.13, built from commit 285a24e09de200c0f71b1bb50b0faf8217a189d3. Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer). Install the package for your distribution, or run the program directly: # x86_64 sudo pacman -U helix-toolbox-1.26.13-1-x86_64.pkg.tar.z…</description><pubDate>Wed, 16 Dec 2026 17:51:15 GMT</pubDate><content:encoded>&lt;p&gt;Helix Toolbox v1.26.13, built from commit 285a24e09de200c0f71b1bb50b0faf8217a189d3.&lt;/p&gt;
+&lt;p&gt;Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer).&lt;/p&gt;
+&lt;p&gt;Install the package for your distribution, or run the program directly:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# x86_64
+sudo pacman -U helix-toolbox-1.26.13-1-x86_64.pkg.tar.zst   # Arch and derivatives
+sudo apt install ./helix-toolbox_1.26.13-1_amd64.deb        # Debian, Ubuntu
+sudo dnf install ./helix-toolbox-1.26.13-1.x86_64.rpm       # Fedora
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.13-1.x86_64.rpm   # openSUSE
+
+# aarch64 (ARM64)
+sudo pacman -U helix-toolbox-1.26.13-1-aarch64.pkg.tar.zst  # Arch Linux ARM
+sudo apt install ./helix-toolbox_1.26.13-1_arm64.deb        # Debian, Ubuntu, Raspberry Pi OS
+sudo dnf install ./helix-toolbox-1.26.13-1.aarch64.rpm      # Fedora, Fedora Asahi Remix
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.13-1.aarch64.rpm   # openSUSE
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The window (docs/GUI.md), which needs the helix-toolbox package above:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo pacman -U helix-toolbox-gui-1.26.13-1-x86_64.pkg.tar.zst   # Arch and derivatives (aarch64 for ARM64)
+sudo apt install ./helix-toolbox-gui_1.26.13_amd64.deb      # Debian, Ubuntu (arm64 for ARM64)
+sudo dnf install ./helix-toolbox-gui-1.26.13-1.x86_64.rpm   # Fedora, openSUSE (aarch64 for ARM64)
+chmod +x helix-toolbox-gui_1.26.13_amd64.AppImage &amp;amp;&amp;amp; ./helix-toolbox-gui_1.26.13_amd64.AppImage   # any distribution
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Arch and its derivatives can take both packages from the repository at &lt;a href=&quot;https://commanderx-code.github.io/Helix-toolbox&quot;&gt;https://commanderx-code.github.io/Helix-toolbox&lt;/a&gt; instead, which pacman then updates with the rest of the system (docs/INSTALL.md).&lt;/p&gt;
+&lt;p&gt;Check a download with &lt;code&gt;sha256sum --check --ignore-missing SHA256SUMS&lt;/code&gt;, and where it was built with &lt;code&gt;gh attestation verify &amp;lt;file&amp;gt; --repo Commanderx-code/Helix-toolbox&lt;/code&gt;. See docs/INSTALL.md.&lt;/p&gt;
+&lt;p&gt;The files named helixforge-* are the same files under the name before 1.7, for copies of HelixForge to update from.&lt;/p&gt;
+&lt;p&gt;The *-sbom.cdx.json files are CycloneDX software bills of materials: every crate in the program and the window, and the window&apos;s frontend packages.&lt;/p&gt;
+</content:encoded><category>Helix Toolbox</category></item><item><title>Helix Toolbox v1.26.12: Helix Toolbox v1.26.12</title><link>https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.12</link><guid isPermaLink="true">https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.12</guid><description>Helix Toolbox v1.26.12, built from commit 01c4e0292e9282b125f7d330c84dea4cddb587a5. Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer). Install the package for your distribution, or run the program directly: # x86_64 sudo pacman -U helix-toolbox-1.26.12-1-x86_64.pkg.tar.z…</description><pubDate>Wed, 16 Dec 2026 06:38:47 GMT</pubDate><content:encoded>&lt;p&gt;Helix Toolbox v1.26.12, built from commit 01c4e0292e9282b125f7d330c84dea4cddb587a5.&lt;/p&gt;
+&lt;p&gt;Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer).&lt;/p&gt;
+&lt;p&gt;Install the package for your distribution, or run the program directly:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# x86_64
+sudo pacman -U helix-toolbox-1.26.12-1-x86_64.pkg.tar.zst   # Arch and derivatives
+sudo apt install ./helix-toolbox_1.26.12-1_amd64.deb        # Debian, Ubuntu
+sudo dnf install ./helix-toolbox-1.26.12-1.x86_64.rpm       # Fedora
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.12-1.x86_64.rpm   # openSUSE
+
+# aarch64 (ARM64)
+sudo pacman -U helix-toolbox-1.26.12-1-aarch64.pkg.tar.zst  # Arch Linux ARM
+sudo apt install ./helix-toolbox_1.26.12-1_arm64.deb        # Debian, Ubuntu, Raspberry Pi OS
+sudo dnf install ./helix-toolbox-1.26.12-1.aarch64.rpm      # Fedora, Fedora Asahi Remix
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.12-1.aarch64.rpm   # openSUSE
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The window (docs/GUI.md), which needs the helix-toolbox package above:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo pacman -U helix-toolbox-gui-1.26.12-1-x86_64.pkg.tar.zst   # Arch and derivatives (aarch64 for ARM64)
+sudo apt install ./helix-toolbox-gui_1.26.12_amd64.deb      # Debian, Ubuntu (arm64 for ARM64)
+sudo dnf install ./helix-toolbox-gui-1.26.12-1.x86_64.rpm   # Fedora, openSUSE (aarch64 for ARM64)
+chmod +x helix-toolbox-gui_1.26.12_amd64.AppImage &amp;amp;&amp;amp; ./helix-toolbox-gui_1.26.12_amd64.AppImage   # any distribution
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Arch and its derivatives can take both packages from the repository at &lt;a href=&quot;https://commanderx-code.github.io/Helix-toolbox&quot;&gt;https://commanderx-code.github.io/Helix-toolbox&lt;/a&gt; instead, which pacman then updates with the rest of the system (docs/INSTALL.md).&lt;/p&gt;
+&lt;p&gt;Check a download with &lt;code&gt;sha256sum --check --ignore-missing SHA256SUMS&lt;/code&gt;, and where it was built with &lt;code&gt;gh attestation verify &amp;lt;file&amp;gt; --repo Commanderx-code/Helix-toolbox&lt;/code&gt;. See docs/INSTALL.md.&lt;/p&gt;
+&lt;p&gt;The files named helixforge-* are the same files under the name before 1.7, for copies of HelixForge to update from.&lt;/p&gt;
+&lt;p&gt;The *-sbom.cdx.json files are CycloneDX software bills of materials: every crate in the program and the window, and the window&apos;s frontend packages.&lt;/p&gt;
+</content:encoded><category>Helix Toolbox</category></item><item><title>Helix Toolbox v1.26.11: Helix Toolbox v1.26.11</title><link>https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.11</link><guid isPermaLink="true">https://github.com/Commanderx-code/Helix-toolbox/releases/tag/v1.26.11</guid><description>Helix Toolbox v1.26.11, built from commit 77fb506ea0ba671f4c97d02c949a4fdf749b4a8e. Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer). Install the package for your distribution, or run the program directly: # x86_64 sudo pacman -U helix-toolbox-1.26.11-1-x86_64.pkg.tar.z…</description><pubDate>Fri, 04 Dec 2026 09:14:24 GMT</pubDate><content:encoded>&lt;p&gt;Helix Toolbox v1.26.11, built from commit 77fb506ea0ba671f4c97d02c949a4fdf749b4a8e.&lt;/p&gt;
+&lt;p&gt;Linux x86_64 and aarch64 (ARM64), built on Ubuntu 22.04 (glibc 2.35 or newer).&lt;/p&gt;
+&lt;p&gt;Install the package for your distribution, or run the program directly:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# x86_64
+sudo pacman -U helix-toolbox-1.26.11-1-x86_64.pkg.tar.zst   # Arch and derivatives
+sudo apt install ./helix-toolbox_1.26.11-1_amd64.deb        # Debian, Ubuntu
+sudo dnf install ./helix-toolbox-1.26.11-1.x86_64.rpm       # Fedora
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.11-1.x86_64.rpm   # openSUSE
+
+# aarch64 (ARM64)
+sudo pacman -U helix-toolbox-1.26.11-1-aarch64.pkg.tar.zst  # Arch Linux ARM
+sudo apt install ./helix-toolbox_1.26.11-1_arm64.deb        # Debian, Ubuntu, Raspberry Pi OS
+sudo dnf install ./helix-toolbox-1.26.11-1.aarch64.rpm      # Fedora, Fedora Asahi Remix
+sudo zypper install --allow-unsigned-rpm ./helix-toolbox-1.26.11-1.aarch64.rpm   # openSUSE
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The window (docs/GUI.md), which needs the helix-toolbox package above:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo pacman -U helix-toolbox-gui-1.26.11-1-x86_64.pkg.tar.zst   # Arch and derivatives (aarch64 for ARM64)
+sudo apt install ./helix-toolbox-gui_1.26.11_amd64.deb      # Debian, Ubuntu (arm64 for ARM64)
+sudo dnf install ./helix-toolbox-gui-1.26.11-1.x86_64.rpm   # Fedora, openSUSE (aarch64 for ARM64)
+chmod +x helix-toolbox-gui_1.26.11_amd64.AppImage &amp;amp;&amp;amp; ./helix-toolbox-gui_1.26.11_amd64.AppImage   # any distribution
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Arch and its derivatives can take both packages from the repository at &lt;a href=&quot;https://commanderx-code.github.io/Helix-toolbox&quot;&gt;https://commanderx-code.github.io/Helix-toolbox&lt;/a&gt; instead, which pacman then updates with the rest of the system (docs/INSTALL.md).&lt;/p&gt;
+&lt;p&gt;Check a download with &lt;code&gt;sha256sum --check --ignore-missing SHA256SUMS&lt;/code&gt;, and where it was built with &lt;code&gt;gh attestation verify &amp;lt;file&amp;gt; --repo Commanderx-code/Helix-toolbox&lt;/code&gt;. See docs/INSTALL.md.&lt;/p&gt;
+&lt;p&gt;The files named helixforge-* are the same files under the name before 1.7, for copies of HelixForge to update from.&lt;/p&gt;
+&lt;p&gt;The *-sbom.cdx.json files are CycloneDX software bills of materials: every crate in the program and the window, and the window&apos;s frontend packages.&lt;/p&gt;
+</content:encoded><category>Helix Toolbox</category></item><item><title>Inside Helix Toolbox: one Linux setup tool, in the terminal or on the desktop</title><link>https://helixtech.app/posts/inside-helix-toolbox/</link><guid isPermaLink="true">https://helixtech.app/posts/inside-helix-toolbox/</guid><description>What Helix Toolbox does, how a run works from plan to history, how the terminal and desktop versions compare, and how to install it or try it in one command.</description><pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate><category>Linux setup</category><category>Guides</category></item><item><title>Touchdown v0.2.0</title><link>https://github.com/Commanderx-code/touchdown-cli/releases/tag/v0.2.0</link><guid isPermaLink="true">https://github.com/Commanderx-code/touchdown-cli/releases/tag/v0.2.0</guid><description>What&apos;s Changed Tell the site when a release is published by @Commanderx-code in Commanderx-code/touchdown-cli#1 Show the live situation and a scoring feed on the dashboard by @Commanderx-code in Commanderx-code/touchdown-cli#2 Browse any team&apos;s schedule and the whole season by @Commanderx-code in C…</description><pubDate>Sun, 01 Nov 2026 23:12:06 GMT</pubDate><content:encoded>&lt;h2&gt;What&apos;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Tell the site when a release is published by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/touchdown-cli/pull/1&quot;&gt;Commanderx-code/touchdown-cli#1&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Show the live situation and a scoring feed on the dashboard by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/touchdown-cli/pull/2&quot;&gt;Commanderx-code/touchdown-cli#2&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Browse any team&apos;s schedule and the whole season by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/touchdown-cli/pull/3&quot;&gt;Commanderx-code/touchdown-cli#3&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add rosters, injury reports and player cards by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/touchdown-cli/pull/4&quot;&gt;Commanderx-code/touchdown-cli#4&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Complete injury reports and add playoffs, leaders, followed teams and releases by @Commanderx-code in &lt;a href=&quot;https://github.com/Commanderx-code/touchdown-cli/pull/5&quot;&gt;Commanderx-code/touchdown-cli#5&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@Commanderx-code made their first contribution in &lt;a href=&quot;https://github.com/Commanderx-code/touchdown-cli/pull/1&quot;&gt;Commanderx-code/touchdown-cli#1&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/Commanderx-code/touchdown-cli/compare/v0.1.0...v0.2.0&quot;&gt;Commanderx-code/touchdown-cli@v0.1.0...v0.2.0&lt;/a&gt;&lt;/p&gt;
+</content:encoded><category>Touchdown</category></item><item><title>Touchdown v0.1.0: Touchdown v0.1.0</title><link>https://github.com/Commanderx-code/touchdown-cli/releases/tag/v0.1.0</link><guid isPermaLink="true">https://github.com/Commanderx-code/touchdown-cli/releases/tag/v0.1.0</guid><description>Touchdown v0.1.0 First public release of Touchdown, a keyboard-driven NFL scores and stats dashboard for the terminal. Highlights Live scores, weekly matchups, conference standings, and a favorite-team dashboard. Team schedules, next kickoff, bye weeks, season leaders, and game details. Configurabl…</description><pubDate>Sun, 25 Oct 2026 18:46:45 GMT</pubDate><content:encoded>&lt;h1&gt;Touchdown v0.1.0&lt;/h1&gt;
+&lt;p&gt;First public release of Touchdown, a keyboard-driven NFL scores and stats dashboard for the terminal.&lt;/p&gt;
+&lt;h2&gt;Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Live scores, weekly matchups, conference standings, and a favorite-team dashboard.&lt;/li&gt;
+&lt;li&gt;Team schedules, next kickoff, bye weeks, season leaders, and game details.&lt;/li&gt;
+&lt;li&gt;Configurable favorite team and color theme, cached responses, and optional desktop alerts.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;td&lt;/code&gt; shortcut when installed from source with &lt;code&gt;make install&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Downloads&lt;/h2&gt;
+&lt;p&gt;Choose the archive for your operating system and CPU: Linux, macOS, or Windows on AMD64 or ARM64. Each archive contains the executable, README, and MIT license. Download &lt;code&gt;SHA256SUMS&lt;/code&gt; to verify the archive&apos;s checksum.&lt;/p&gt;
+&lt;p&gt;The release binaries are unsigned. Builds for all six targets completed successfully; runtime smoke testing was performed on Linux AMD64. macOS, Windows, and ARM64 runtime behavior has not been tested on those systems.&lt;/p&gt;
+&lt;p&gt;Touchdown uses publicly accessible, undocumented ESPN endpoints. Live data and stats depend on those endpoints remaining available.&lt;/p&gt;
+</content:encoded><category>Touchdown</category></item></channel></rss>
