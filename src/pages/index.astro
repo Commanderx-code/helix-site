@@ -8,9 +8,9 @@ import { tools, latestRelease, repoStats } from '../data/tools';
 import { testimonials } from '../data/testimonials';
 import { faq } from '../data/faq';
 import logo from '../assets/brand/logo-on-dark.png';
-// Behind the header and the hero: Helix Boot's menu, blurred and dimmed
+// Behind the header and the hero: a neon helix (an earlier Helix Boot menu), blurred and dimmed
 // almost to the page colour, so the helix glows through the headline
-import sky from '../assets/tools/boot/boot-menu.jpg';
+import sky from '../assets/brand/home-sky.jpg';
 const [releases, stats] = await Promise.all([
   Promise.all(tools.map((t) => latestRelease(t.repo))),
   Promise.all(tools.map((t) => repoStats(t.repo))),
