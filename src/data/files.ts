@@ -11,17 +11,13 @@ export interface HelixPack {
 export const helixPacks: readonly HelixPack[] = [
   {
     title: 'Public Offline Pack',
-    filename: 'helix-boot-0.8.2-2026-12-31-public.zip',
-    version: '0.8.2',
+    filename: 'helix-boot-0.9.2-2026-12-31-public.zip',
+    version: '0.9.2',
     date: '2026-12-31',
-    bytes: 7_546_018_125,
+    bytes: 11_194_148_130,
     instructions: 'Includes Ventoy and the Windows and Linux installers. Use the online installer to get tools supplied directly by their publishers.',
   },
 ];
 
-// Set once the friends pack is uploaded; the Files page shows its card only then.
-export const friendsPack: { version: string; date: string; bytes: number } | null = {
-  version: '0.8.1',
-  date: '2026-12-02',
-  bytes: 31_419_358_445,
-};
+// Null: no friends pack is published, and the Files page shows no card for one.
+export const friendsPack: { version: string; date: string; bytes: number } | null = null;
